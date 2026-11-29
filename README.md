@@ -1,3 +1,5 @@
+<img src="images/icon.png" width="96" align="right" alt="ikona">
+
 # 🎓 School Card – karta „Szkoła” dla Home Assistant
 
 Plan lekcji, **zastępstwa nałożone na plan**, najbliższy sprawdzian i szczęśliwy numerek – w jednej karcie.
