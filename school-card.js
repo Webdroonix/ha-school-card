@@ -5,7 +5,7 @@
  * Plan lekcji z dowolnego kalendarza (Librus, EduPage, Vulcan, Google…), zastępstwa nałożone na plan,
  * najbliższy sprawdzian, szczęśliwy numerek, odliczanie do lekcji / końca przerwy.
  */
-const SC_VERSION = "1.0.0";
+const SC_VERSION = "1.0.1";
 
 const SC_T = {
   pl: {
