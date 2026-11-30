@@ -2,6 +2,10 @@
 
 # 🎓 School Card – karta „Szkoła” dla Home Assistant
 
+[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz) [![Release](https://img.shields.io/github/v/release/Webdroonix/ha-school-card)](https://github.com/Webdroonix/ha-school-card/releases) [![Validate](https://github.com/Webdroonix/ha-school-card/actions/workflows/validate.yml/badge.svg)](https://github.com/Webdroonix/ha-school-card/actions/workflows/validate.yml) ![License](https://img.shields.io/github/license/Webdroonix/ha-school-card)
+
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Webdroonix&repository=ha-school-card&category=plugin)
+
 Plan lekcji, **zastępstwa nałożone na plan**, najbliższy sprawdzian i szczęśliwy numerek – w jednej karcie.
 Działa z każdym kalendarzem z planem lekcji: **Librus**, **EduPage**, **Vulcan/eduVulcan**, Google, iCloud…
 
