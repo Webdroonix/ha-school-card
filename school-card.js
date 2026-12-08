@@ -5,7 +5,7 @@
  * Plan lekcji z dowolnego kalendarza (Librus, EduPage, Vulcan, Google…), zastępstwa nałożone na plan,
  * najbliższy sprawdzian, szczęśliwy numerek, odliczanie do lekcji / końca przerwy.
  */
-const SC_VERSION = "1.0.2";
+const SC_VERSION = "1.0.3";
 
 const SC_T = {
   pl: {
@@ -31,7 +31,7 @@ const SC_T = {
 const pad = (n) => String(n).padStart(2, "0");
 const hm = (d) => `${d.getHours()}:${pad(d.getMinutes())}`;
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const toMin = (t) => { const [a, b] = String(t).split(":").map(Number); return a * 60 + (b || 0); };
 
@@ -181,10 +181,10 @@ class SchoolCard extends HTMLElement {
         const tiles = [
           { ic: "mdi:clock-outline", col: "#4fc3f7", t: t1, s: s1, lbl: cur ? "" : this._t("next") },
           c.substitutions ? { ic: "mdi:swap-horizontal-circle", col: nSubs ? "#e57373" : "#81c784", t: nSubs ? `${this._t("subs")}: ${nSubs}` : this._t("no_subs"),
-            s: (c.substitutions || []).map((id) => { const s = this._st(id); return s?.attributes?.data ? `${this._dayLabel(s.attributes.data)} ${s.state}` : ""; }).filter(Boolean).join(" · ") } : null,
+            s: (c.substitutions || []).map((id) => { const s = this._st(id); return s?.attributes?.data ? `${esc(this._dayLabel(s.attributes.data))} ${esc(s.state)}` : ""; }).filter(Boolean).join(" · ") } : null,
           lucky ? { ic: "mdi:clover", col: "#ffca28", t: esc(lucky.state), s: this._t("lucky"), big: true } : null,
           (c.exams_entity || c.exams_calendar) ? { ic: "mdi:file-document-edit-outline", col: "#ef5350", t: ex ? esc(ex.title) : this._t("no_exam"),
-            s: ex ? `${this._t("in_days")(Math.round((new Date(ymd(ex.date) + "T12:00") - new Date(today + "T12:00")) / 86400000))} · ${ex.date.getDate()}.${pad(ex.date.getMonth() + 1)}${ex.lesson && ex.lesson !== "unknown" ? ` · ${this._t("lesson")} ${ex.lesson}` : ""}` : "" } : null,
+            s: ex ? `${this._t("in_days")(Math.round((new Date(ymd(ex.date) + "T12:00") - new Date(today + "T12:00")) / 86400000))} · ${ex.date.getDate()}.${pad(ex.date.getMonth() + 1)}${ex.lesson && ex.lesson !== "unknown" ? ` · ${esc(this._t("lesson"))} ${esc(ex.lesson)}` : ""}` : "" } : null,
         ].filter(Boolean);
         body += `<div class="tiles">${tiles.map((x) => `<div class="tile"><ha-icon icon="${x.ic}" style="color:${x.col}"></ha-icon><div class="tt"><b class="${x.big ? "big" : ""}">${x.t}</b><small>${x.s || x.lbl || ""}</small></div></div>`).join("")}</div>`;
       }

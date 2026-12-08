@@ -22,7 +22,12 @@ Działa z każdym kalendarzem z planem lekcji: **Librus**, **EduPage**, **Vulcan
 - mleczne „szkło”, PL / EN, sama się odświeża (plan co 10 min, odliczanie co 30 s)
 
 ## Instalacja
+Kliknij przycisk **Open in HACS** powyżej albo w HACS wyszukaj **School Card** → Pobierz → odśwież przeglądarkę.
+
+<details><summary>Zanim karta trafi do domyślnej listy HACS – własne repozytorium</summary>
+
 HACS → ⋮ → *Własne repozytoria* → `https://github.com/Webdroonix/ha-school-card`, kategoria **Dashboard** → Pobierz → odśwież przeglądarkę.
+</details>
 
 ## Konfiguracja
 ```yaml
@@ -48,8 +53,9 @@ language: pl                                   # pl | en
 ## English
 A Lovelace card that shows your timetable from **any calendar entity**, highlights the current lesson with a progress bar,
 counts down to the next lesson / end of break, overlays substitutions (cancelled lessons, cover teachers, room changes)
-from sensors that expose `data` + `lekcje` attributes, and shows the next test and lucky number. Install via HACS
-(custom repository, category *Dashboard*). All options are listed above.
+from sensors that expose `data` + `lekcje` attributes, and shows the next test and lucky number. Install via HACS:
+search for **School Card** or use the **Open in HACS** button above (until it is in the default catalog: add it as a custom
+repository, category *Dashboard*). All options are listed above.
 
 ## Licencja / License
 MIT
